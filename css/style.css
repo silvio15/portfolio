@@ -1,0 +1,289 @@
+/* --- Global --- */
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  scroll-behavior: smooth;
+  background: #f4f6f8;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h2 {
+  font-family: "Montserrat", sans-serif;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2rem;
+  color: #1e90ff;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+/* --- Hero --- */
+header {
+  position: relative;
+  padding: 160px 20px;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e90ff, #00d4ff);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Gumb osnovni stil */
+header .btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 40px;
+  background: white;
+  color: #1e90ff;
+  font-weight: bold;
+  border-radius: 50px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    background 0.3s,
+    color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover efekt – lagani pulse + boja */
+header .btn:hover {
+  transform: scale(1.05);
+  background: #1e90ff;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Klik animacija */
+header .btn:active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300%;
+  height: 300%;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 0.6s ease-out;
+  z-index: 0;
+}
+
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+header .hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+header h1,
+header p {
+  margin: 0 0 15px 0;
+}
+
+header .btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 40px;
+  background: white;
+  color: #1e90ff;
+  font-weight: bold;
+  border-radius: 50px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    background 0.3s,
+    color 0.3s;
+}
+
+header .btn:hover {
+  background: #1e90ff;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Sections --- */
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: 0 auto 40px auto;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+  text-align: center;
+}
+
+#about p {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* --- Projekti --- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.project {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.project:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.project img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.project:hover img {
+  transform: scale(1.05);
+}
+
+.project h3 {
+  color: #1e90ff;
+  margin: 15px 20px 10px 20px;
+}
+.project p {
+  color: #333;
+  margin: 0 20px 15px 20px;
+}
+.project a {
+  display: inline-block;
+  margin: 0 20px 20px 20px;
+  color: #00d4ff;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+.project a:hover {
+  color: #1e90ff;
+}
+
+/* Poravnanje teksta unutar kartica */
+.project h3,
+.project p,
+.project a {
+  text-align: left;
+}
+
+/* --- Skills --- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.skill {
+  background: linear-gradient(135deg, #1e90ff, #00d4ff);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  font-weight: bold;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.skill:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Footer --- */
+footer {
+  background: linear-gradient(135deg, #1e90ff, #00d4ff);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+footer h2 {
+  color: white;
+}
+
+footer .contact a {
+  color: white;
+  margin: 0 12px;
+  font-weight: bold;
+  transition:
+    transform 0.3s,
+    color 0.3s;
+}
+footer .contact a:hover {
+  color: #333;
+  transform: translateY(-3px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+  header p {
+    font-size: 1rem;
+  }
+  .project h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- Scroll Fade-in Animation --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

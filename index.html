@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silvio Javorek - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <header>
+        <div class="hero-content">
+            <h1>Silvio Javorek</h1>
+            <p>Full Stack & Graphic Designer</p>
+            <p>Kreiram vizualno privlačna i funkcionalna digitalna rješenja</p>
+            <a href="#projects" class="btn">Pogledaj projekte</a>
+        </div>
+    </header>
+
+    <!-- O meni -->
+    <section id="about">
+        <h2>O meni</h2>
+        <p>Specijaliziran sam za razvoj web aplikacija i dizajn korisničkih sučelja. Kroz projekte u Reactu, Firebaseu,
+            .NET-u razvijam funkcionalna rješenja koja su vizualno jasna i responzivna. Strastven sam u izradi
+            kreativnih i estetskih rješenja koja rade u praksi.</p>
+    </section>
+
+    <!-- Projekti -->
+    <section id="projects">
+        <h2>Projekti</h2>
+        <div class="projects">
+            <div class="project">
+                <img src="images/eventim main page.jpg" alt="Eventim">
+                <h3>Eventim</h3>
+                <p>Web aplikacija za pregled koncerata i događaja. Dodan pregled kapaciteta i rasporeda sjedala.</p>
+                <a href="https://eventim-kjwzg83cj-silvio15s-projects.vercel.app/index.html" target="_blank">Live
+                    demo</a>
+            </div>
+            <div class="project">
+                <img src="images/asp.net main slika.jpg" alt=".NET CRUD operacije">
+                <h3>.NET CRUD operacije</h3>
+                <p>Aplikacija za upravljanje zadacima s login sustavom i Firebase backendom.</p>
+                <a href="https://github.com/silvio15/AspWebApp" target="_blank">GitHub repo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vještine -->
+    <section id="skills">
+        <h2>Vještine</h2>
+        <div class="skills">
+            <div class="skill"><strong>Frontend:</strong> HTML, CSS, JavaScript, React</div>
+            <div class="skill"><strong>Backend:</strong> Node.js, Firebase, .NET</div>
+            <div class="skill"><strong>Ostalo:</strong> Git, REST API, Responsive Design</div>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <footer id="contact">
+        <h2>Kontakt</h2>
+        <p class="contact">
+            <a href="mailto:silvio.javorek@gmail.com">Email</a> |
+            <a href="https://github.com/silvio15" target="_blank">GitHub</a> |
+            <a href="https://www.linkedin.com/in/silvio-javorek-13a375335/" target="_blank">LinkedIn</a>
+        </p>
+        <p>© 2026 Silvio Javorek</p>
+    </footer>
+
+    <script>
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('section, header .hero-content, .project, .skill, h2').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+
+        document.querySelector('a.btn[href^="#"]').addEventListener('click', function (e) {
+            e.preventDefault(); // sprječava instant jump
+            const target = document.querySelector(this.getAttribute('href'));
+            target.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>
